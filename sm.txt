@@ -1,0 +1,78 @@
+Variables in Shell Scripting 
+
+Example 1: Defining Variables in a Bash Script
+
+#!/bin/bash
+
+name="Gobindo"
+age=25
+department="CSE"
+
+echo "Name: $name"
+echo "Age: $age"
+echo "Department: $department"
+
+
+Example 2: Read, Store and Display User Input using Bash Script 
+
+#!/bin/bash
+
+echo "Enter your name:"
+read name
+
+echo "Enter your age:"
+read age
+
+echo "Your Name is: $name"
+echo "Your Age is: $age"
+
+Example 3: Read User Input with Prompt Message using Bash Script  
+
+#!/bin/bash
+
+read -p "Enter your name: " name
+read -p "Enter your department: " dept
+
+echo "Welcome $name"
+echo "Department: $dept"
+
+Example 4: Concatenating Multiple Variables 
+
+#!/bin/bash
+
+first="Gobindo"
+last="Roy"
+
+fullname="$first $last"
+
+echo "Full Name: $fullname"
+
+Example 5: Passing Values to Variables as Command Line Arguments  
+
+#!/bin/bash
+
+echo "First Argument: $1"
+echo "Second Argument: $2"
+echo "Third Argument: $3"
+
+Example 6: Print Environment Variable using Bash Script 
+
+#!/bin/bash
+
+echo "User Name: $USER"
+echo "Home Directory: $HOME"
+echo "Current Directory: $PWD"
+echo "Shell: $SHELL"
+
+
+Operators in Shell Scripting 
+Example 1: Adding Two Numbers using Bash Script  
+
+
+Example 2: Subtracting Two Numbers using Bash Script  
+Example 3: Division of Two Numbers using Bash Script  
+Example 4: Calculating the Remainder of a Division using Bash Script  
+Example 5: Generating a Random Number between 1 and 50 Using Bash Script 
+Example 6: Generating a Random Number between Two Given Numbers  
+Example 7: Performing Multiple Mathematical Operations in a Script  
+Example 8: Performs a Bitwise Operation Based on User Input 
