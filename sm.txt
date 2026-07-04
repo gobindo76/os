@@ -68,11 +68,410 @@ echo "Shell: $SHELL"
 Operators in Shell Scripting 
 Example 1: Adding Two Numbers using Bash Script  
 
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+sum=$((a+b))
+
+echo "Sum = $sum"
 
 Example 2: Subtracting Two Numbers using Bash Script  
+
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+sub=$((a-b))
+
+echo "Difference = $sub"
+
 Example 3: Division of Two Numbers using Bash Script  
+
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+div=$((a/b))
+
+echo "Division = $div"
+
 Example 4: Calculating the Remainder of a Division using Bash Script  
+
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+rem=$((a%b))
+
+echo "Remainder = $rem"
+
+
 Example 5: Generating a Random Number between 1 and 50 Using Bash Script 
+
+#!/bin/bash
+
+random=$((RANDOM % 50 + 1))
+
+echo "Random Number = $random"
+
 Example 6: Generating a Random Number between Two Given Numbers  
+
+#!/bin/bash
+
+read -p "Enter minimum number: " min
+read -p "Enter maximum number: " max
+
+random=$((RANDOM % (max-min+1) + min))
+
+echo "Random Number = $random"
+
 Example 7: Performing Multiple Mathematical Operations in a Script  
+
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+echo "Addition = $((a+b))"
+echo "Subtraction = $((a-b))"
+echo "Multiplication = $((a*b))"
+echo "Division = $((a/b))"
+echo "Remainder = $((a%b))"
+
 Example 8: Performs a Bitwise Operation Based on User Input 
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+echo "Choose Operation"
+echo "1. AND"
+echo "2. OR"
+echo "3. XOR"
+
+read choice
+
+case $choice in
+1)
+echo "Bitwise AND = $((a&b))"
+;;
+2)
+echo "Bitwise OR = $((a|b))"
+;;
+3)
+echo "Bitwise XOR = $((a^b))"
+;;
+*)
+echo "Invalid Choice"
+;;
+esac
+
+
+Conditionals in Shell Scripting  
+Example 1: Check if a Number is an Even or Odd  
+
+#!/bin/bash
+
+read -p "Enter a number: " num
+
+if [ $((num % 2)) -eq 0 ]
+then
+    echo "$num is Even"
+else
+    echo "$num is Odd"
+fi
+
+Example 2: Perform an Arithmetic Operation Based on User Input  
+
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+echo "Choose Operation"
+echo "1. Addition"
+echo "2. Subtraction"
+echo "3. Multiplication"
+echo "4. Division"
+
+read choice
+
+case $choice in
+1)
+echo "Result = $((a+b))"
+;;
+2)
+echo "Result = $((a-b))"
+;;
+3)
+echo "Result = $((a*b))"
+;;
+4)
+echo "Result = $((a/b))"
+;;
+*)
+echo "Invalid Choice"
+;;
+esac
+
+Example 3: Performs a Logical Operation Based on User Input  
+
+#!/bin/bash
+
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+if [ $a -gt 0 ] && [ $b -gt 0 ]
+then
+    echo "Both numbers are Positive"
+else
+    echo "At least one number is not Positive"
+fi
+
+Example 4: Check if a Given Input is a Valid Email ID 
+
+#!/bin/bash
+
+read -p "Enter Email: " email
+
+if [[ $email =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]]
+then
+    echo "Valid Email"
+else
+    echo "Invalid Email"
+fi
+
+Example 5: Check if a Given Input is a Valid URL
+
+#!/bin/bash
+
+read -p "Enter URL: " url
+
+if [[ $url =~ ^https?:// ]]
+then
+    echo "Valid URL"
+else
+    echo "Invalid URL"
+fi
+
+Example 6: Check if a Given Number is Positive or Negative 
+
+#!/bin/bash
+
+read -p "Enter a number: " num
+
+if [ $num -gt 0 ]
+then
+    echo "Positive Number"
+elif [ $num -lt 0 ]
+then
+    echo "Negative Number"
+else
+    echo "Zero"
+fi
+
+Example 7: Check if a File is Writable 
+
+#!/bin/bash
+
+read -p "Enter file name: " file
+
+if [ -w "$file" ]
+then
+    echo "File is Writable"
+else
+    echo "File is Not Writable"
+fi
+
+Example 8: Check if a File Exists or Not 
+
+#!/bin/bash
+
+read -p "Enter file name: " file
+
+if [ -f "$file" ]
+then
+    echo "File Exists"
+else
+    echo "File Does Not Exist"
+fi
+
+Example 9: Check if a Directory Exists or Not 
+#!/bin/bash
+
+read -p "Enter directory name: " dir
+
+if [ -d "$dir" ]
+then
+    echo "Directory Exists"
+else
+    echo "Directory Does Not Exist"
+fi
+
+
+
+Strings in Shell Scripting 
+Example 1: Find the Length of a String 
+
+#!/bin/bash
+
+read -p "Enter a string: " str
+
+length=${#str}
+
+echo "Length of the string = $length"
+
+Example 2: Check if Two Strings are Equal  
+
+#!/bin/bash
+
+read -p "Enter first string: " str1
+read -p "Enter second string: " str2
+
+if [ "$str1" = "$str2" ]
+then
+    echo "Strings are Equal"
+else
+    echo "Strings are Not Equal"
+fi
+
+Example 3: Convert All Uppercase Letters in a String to Lowercase 
+
+#!/bin/bash
+
+read -p "Enter a string: " str
+
+echo "Lowercase: ${str,,}"
+
+Example 4: Remove All Whitespace from a String 
+
+#!/bin/bash
+
+read -p "Enter a string: " str
+
+result=$(echo "$str" | tr -d ' ')
+
+echo "Result: $result"
+
+
+Example 5: Reverse a String 
+
+#!/bin/bash
+
+read -p "Enter a string: " str
+
+echo "$str" | rev
+
+Example 6: Reverse a Sentence 
+
+#!/bin/bash
+
+read -p "Enter a sentence: " sentence
+
+echo "$sentence" | rev
+
+Example 7: Capitalize the First Letter of a Word
+
+#!/bin/bash
+
+read -p "Enter a word: " word
+
+first=$(echo "${word:0:1}" | tr '[:lower:]' '[:upper:]')
+rest=${word:1}
+
+echo "Capitalized Word: $first$rest"
+
+
+Example 8: Replace a Word in a Sentence 
+
+ #!/bin/bash
+
+read -p "Enter a sentence: " sentence
+read -p "Word to replace: " old
+read -p "New word: " new
+
+result=${sentence/$old/$new}
+
+echo "Updated Sentence:"
+echo "$result"
+
+Loops in Shell Scripting  
+Example 1: Print Numbers from 5 to 1 24 
+
+#!/bin/bash
+
+for ((i=5; i>=1; i--))
+do
+    echo $i
+done
+
+Example 2: Print Even Numbers from 1 to 10  
+
+#!/bin/bash
+
+for ((i=2; i<=10; i=i+2))
+do
+    echo $i
+done
+
+Example 3: Print the Multiplication Table of a Number 
+
+#!/bin/bash
+
+read -p "Enter a number: " num
+
+for ((i=1; i<=10; i++))
+do
+    echo "$num x $i = $((num*i))"
+done
+
+Example 4: Calculate the Sum of Digits of a Given Number
+
+#!/bin/bash
+
+read -p "Enter a number: " num
+
+sum=0
+
+while [ $num -gt 0 ]
+do
+    digit=$((num % 10))
+    sum=$((sum + digit))
+    num=$((num / 10))
+done
+
+echo "Sum of Digits = $sum"
+
+Example 5: Calculate the Factorial of a Number 
+
+#!/bin/bash
+
+read -p "Enter a number: " num
+
+fact=1
+
+for ((i=1; i<=num; i++))
+do
+    fact=$((fact*i))
+done
+
+echo "Factorial = $fact"
+
+Example 6: Calculate the Sum of the First “n” Numbers 
+#!/bin/bash
+
+read -p "Enter n: " n
+
+sum=0
+
+for ((i=1; i<=n; i++))
+do
+    sum=$((sum+i))
+done
+
+echo "Sum = $sum"
